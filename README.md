@@ -23,7 +23,9 @@ A Flutter replication of a social media app (newsfeed and notifications) built u
 
 ### Demo Video (Lab Activity 3)
 
-[Watch the screen recording of the updated app](screenshots/lab3_demo.mp4)
+<p align="center">
+  <img src="screenshots/lab3_demo.gif" alt="Lab 3 demo" width="300">
+</p>
 
 ### Screenshots (Lab Activity 3)
 
