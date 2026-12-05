@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dolosa_mobprog/constants.dart';
+import 'package:dolosa_mobprog/screens/detail_screen.dart';
 import 'package:dolosa_mobprog/widgets/custom_text.dart';
 
 class PostCard extends StatelessWidget {
@@ -22,6 +23,23 @@ class PostCard extends StatelessWidget {
   final String? avatarImage; // Enhancement 2: profile picture ng nag-post
   final String? image; // may picture o wala
   final bool hasPlaceholder; // may placeholder box o wala
+
+  // Lab 4 - Enhancement 1: PostCard is clickable, opens the DetailScreen
+  void _openDetail(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: userName,
+          postContent: postContent,
+          date: date,
+          numOfLikes: numOfLikes,
+          imageUrl: image ?? '',
+          profileImageUrl: avatarImage ?? '',
+        ),
+      ),
+    );
+  }
 
   // Enhancement 1: ito ang nagdedesisyon kung may picture, placeholder, o wala
   Widget _buildMedia() {
@@ -55,7 +73,9 @@ class PostCard extends StatelessWidget {
     return Card(
       elevation: 2,
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
-      child: Padding(
+      child: InkWell(
+        onTap: () => _openDetail(context),
+        child: Padding(
         padding: EdgeInsets.all(ScreenUtil().setSp(12)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,6 +203,7 @@ class PostCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

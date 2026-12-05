@@ -3,8 +3,83 @@
 Lab Activity 1A: File Structuring | Design Pattern
 Lab Activity 2A: List Widgets
 Lab Activity 3A: Layout Widgets
+Lab Activity 4A: Interactive Widgets
 
 A Flutter replication of a social media app (newsfeed and notifications) built using `flutter_screenutil` and a widget-based file structure.
+
+## Lab Activity 4: discussion
+
+### Changes (Lab Activity 4A)
+
+- Added `detail_screen.dart` (`DetailScreen`) to `screens/`.
+- `CustomInfo` got new properties (`icon`, `date`, `numOfLikes`, `atProfiles`, `imageUrl`) and now opens the `DetailScreen` when tapped.
+
+### Enhancements (Lab Activity 4)
+
+1. **Clickable PostCard:** Tapping a `PostCard` (newsfeed and profile posts) opens the `DetailScreen` with that post's name, text, date, likes and images, the same way as the notification.
+2. **Notification icon as image:** The notification avatar is an image (asset or network). A person icon is shown when there is no image.
+3. **Likes on DetailScreen:** The number of likes goes up every time the like button is pressed.
+
+### Screenshots (Lab Activity 4)
+
+**Before Enhancement**
+
+| Newsfeed | Notification |
+|---|---|
+| ![Before Newsfeed](screenshots/lab4_before_newsfeed.png) | ![Before Notification](screenshots/lab4_before_notification.png) |
+
+**After Enhancement**
+
+| Newsfeed | Notification |
+|---|---|
+| ![After Newsfeed](screenshots/lab4_after_newsfeed.png) | ![After Notification](screenshots/lab4_after_notification.png) |
+
+| Detail Screen (from PostCard) | Detail Screen (after pressing like) |
+|---|---|
+| ![After Detail](screenshots/lab4_after_detail.png) | ![After Detail Liked](screenshots/lab4_after_detail_liked.png) |
+
+### Laboratory Discussion
+
+**How I made the widgets interactive**
+
+I wrapped the content of the widgets in an `InkWell` and used `onTap` with `Navigator.push` and a `MaterialPageRoute` to open `DetailScreen`. `CustomInfo` (notification) already did this from the snippet, so I did the same for `PostCard` (Enhancement 1). Both widgets pass the same data to the detail screen (`userName`, `postContent`, `date`, `numOfLikes`, `imageUrl`, `profileImageUrl`), so one screen shows the details for any post or notification.
+
+```dart
+Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => DetailScreen(
+      userName: userName,
+      postContent: postContent,
+      date: date,
+      numOfLikes: numOfLikes,
+      imageUrl: image ?? '',
+      profileImageUrl: avatarImage ?? '',
+    ),
+  ),
+);
+```
+
+For Enhancement 2, `CustomInfo` checks `avatarImage`. If it has a value, it shows the image (asset or network) with the `appAvatar` helper. If it is empty, it shows a `CircleAvatar` with the person icon. For Enhancement 3, the like button calls `setState` to add 1 to a `_likes` variable, and the text and icon update.
+
+```dart
+onPressed: () {
+  setState(() {
+    _likes++;
+  });
+},
+```
+
+**Challenges and how I addressed them**
+
+1. *The likes could not change in the snippet.* `DetailScreen` was a `StatelessWidget` and its `numOfLikes` is `final`, so the number cannot change. I changed it to a `StatefulWidget`, copied `numOfLikes` into a `_likes` variable in `initState`, and updated it with `setState`.
+2. *The date showed the text "userName".* In the snippet, the date line was written as `text: 'userName'` (a plain string). I changed it to `widget.date`.
+3. *The snippet only supports network images.* `DetailScreen` used `Image.network` and `NetworkImage`, but my posts use asset images too. I used my `appImage` and `appAvatar` helpers so the detail screen works with asset images, network images, and empty values.
+4. *Tapping the PostCard buttons.* The Like, Comment and Share buttons are inside the card, and I was worried that the card's tap would conflict. The buttons are `TextButton`s with their own `onPressed`, so they handle their own taps first and only taps on the other parts of the card open the detail screen.
+5. *Profile About tab should not open the detail screen.* The `CustomInfo` in the About tab would also open a detail screen with empty data. I used the `atProfiles` property from the snippet, set to `true` there, so it does nothing in the profile tabs.
+6. *A long unreadable import chain.* `CustomInfo` now imports `DetailScreen`, and `PostCard` does too. I made sure `DetailScreen` does not import either of them, so there is no circular import.
+
+---
 
 ## Lab Activity 3: discussion
 
@@ -87,6 +162,7 @@ PostCard(
 ```
 lib/
 ├── screens/
+│   ├── detail_screen.dart
 │   ├── home_screen.dart
 │   ├── newsfeed_screen.dart
 │   ├── notification_screen.dart

@@ -35,6 +35,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
     ['Sam Alexander', 'Meet my rainbow pup!', 'Liked your post', 'assets/images/ava1.jpg'],
   ];
 
+  // images shown on the detail screen (last one is empty -> no image)
+  static const List<String> _postImages = [
+    'assets/images/post1.jpg',
+    'assets/images/post2.jpg',
+    'assets/images/post3.jpg',
+    'assets/images/post4.jpg',
+    'assets/images/mydog.jpg',
+    '',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -50,6 +60,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
             post: n[1],
             description: n[2],
             avatarImage: n[3],
+            date: 'December ${(index % 5) + 1}, 2026',
+            numOfLikes: (index + 1) * 37,
+            imageUrl: _postImages[index % _postImages.length],
           );
         },
       ),

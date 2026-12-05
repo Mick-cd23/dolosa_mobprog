@@ -235,18 +235,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Student',
           description: 'Mobile Programming, AY 2026-2027',
           avatarImage: _profilePic,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Education',
           post: 'College Student',
           description: 'Studying mobile app development',
           avatarImage: _profilePic,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Hobbies',
           post: 'Travelling and Photography',
           description: 'Loves the beach and taking photos',
           avatarImage: _profilePic,
+          atProfiles: true,
         ),
       ],
     );
