@@ -194,6 +194,10 @@ Note: in this lab I reorganized `NewsfeedCard`, so the parameter names changed f
 4. **About tab:** Created with `CustomInfo` (works, education, hobbies).
 5. **Photos tab:** Created using `GridView.count` (2 columns, mix of asset and network images).
 
+### Demo Video (Lab Activity 3)
+
+[Watch the screen recording of the updated app](screenshots/lab3_demo.mp4)
+
 ### Screenshots (Lab Activity 3)
 
 **Before Enhancement**
