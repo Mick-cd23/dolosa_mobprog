@@ -6,6 +6,82 @@ Lab Activity 3A: Layout Widgets
 
 A Flutter replication of a social media app (newsfeed and notifications) built using `flutter_screenutil` and a widget-based file structure.
 
+## Lab Activity 3: discussion
+
+### Changes (Lab Activity 3A)
+
+- Added `profile_screen.dart` and `custom_button.dart`.
+- Renamed `newsfeed_card.dart` to `post_card.dart` (`PostCard`) and `notification_widget.dart` to `custom_info.dart` (`CustomInfo`).
+
+### Enhancements (Lab Activity 3)
+
+1. **Name and images:** The profile name is now **Mickey Joy C. Dolosa** (stored in `constants.dart` as `profileName`). `newsfeed_screen` and `notification_screen` accept an asset image, a network image, or an empty value. Empty values (or images that fail to load) show a fallback image.
+2. **Followers and following:** Customized to 1.2K followers and 350 following.
+3. **Wall posts:** The Posts tab reuses `PostCard` (the former `newsfeed_card`).
+4. **About tab:** Created with `CustomInfo` (works, education, hobbies).
+5. **Photos tab:** Created using `GridView.count` (2 columns, mix of asset and network images).
+
+### Demo Video (Lab Activity 3)
+
+[Watch the screen recording of the updated app](screenshots/lab3_demo.mp4)
+
+### Screenshots (Lab Activity 3)
+
+**Before Enhancement**
+
+| Newsfeed | Notification | Profile |
+|---|---|---|
+| ![Before Newsfeed](screenshots/lab3_before_newsfeed.png) | ![Before Notification](screenshots/lab3_before_notification.png) | ![Before Profile](screenshots/lab3_before_profile.png) |
+
+**After Enhancement**
+
+| Newsfeed | Notification |
+|---|---|
+| ![After Newsfeed](screenshots/lab3_after_newsfeed.png) | ![After Notification](screenshots/lab3_after_notification.png) |
+
+| Profile (Posts) | Profile (About) | Profile (Photos) |
+|---|---|---|
+| ![After Posts](screenshots/lab3_after_profile_posts.png) | ![After About](screenshots/lab3_after_profile_about.png) | ![After Photos](screenshots/lab3_after_profile_photos.png) |
+
+### Laboratory Discussion
+
+**Question:** Discuss how you integrate the widgets to another screen. What are the challenges that you've encountered and how you addressed it.
+
+**How I integrated the widgets into another screen**
+
+The Profile page is a new screen (`ProfileScreen`) that is built almost entirely from reusable widgets. `HomeScreen` already had a `PageView` with a Profile slot, so I replaced the placeholder `Center(child: Text('Profile'))` with `ProfileScreen()` and the bottom navigation bar opens it like the other pages. I also changed the AppBar title for that page to the profile name.
+
+Inside `ProfileScreen`, I reused the widgets from the earlier labs instead of writing new layouts:
+
+- `CustomText` for all the text (name, followers, tab labels).
+- `CustomButton` for **Follow** (elevated) and **Message** (outlined). One widget handles both styles through its `buttonType` property.
+- `PostCard` (the old `newsfeed_card`) for the wall posts in the Posts tab, so a post looks the same on the newsfeed and on the profile.
+- `CustomInfo` (the old `notification_widget`) for the About tab.
+- `GridView.count` for the Photos tab.
+
+The layout widgets are combined like this: a `Stack` with a `Positioned` avatar overlaps the cover photo, a `Column` inside a `SingleChildScrollView` holds the whole page, a `Row` holds the followers and buttons, and a `TabBar` switches between Posts, About and Photos.
+
+```dart
+PostCard(
+  userName: profileName,
+  postContent: 'Learning Flutter layout widgets today!',
+  date: 'Yesterday at 3:45 PM',
+  numOfLikes: 850,
+  avatarImage: 'assets/images/profile.jpg',
+),
+```
+
+**Challenges and how I addressed them**
+
+1. *Renaming the widgets broke the imports and class names.* After renaming the files (`newsfeed_card` to `post_card`, `notification_widget` to `custom_info`), the old class names and imports were still used by the screens. I used `git mv` to keep the history, renamed the classes (`PostCard`, `CustomInfo`) and fixed every import and parameter name (`userName`, `postContent`, `numOfLikes`, `avatarImage`).
+2. *The `CustomButton` snippet did not compile.* The snippet reassigns `widget.buttonType`, but the property is `final`. I stored the lowercase value in a local variable (`final type = widget.buttonType.toLowerCase();`) and compared that instead. I also made the `onPressed` type `VoidCallback`.
+3. *Handling asset images, network images, and empty values.* `AssetImage` crashes when the path is empty or is a URL. I created the helpers `resolveImage`, `appImage` and `appAvatar` in `constants.dart`. They check if the value is empty, starts with `http`, or is an asset path, and they show a fallback image (`default_avatar.jpg`) when the value is empty or fails to load. Both the newsfeed and notification screens use them.
+4. *A `TabBarView` inside a scroll view needs a fixed height.* The snippet used a `SizedBox` of 2000, which leaves a big blank space under short tabs like About. I kept the `DefaultTabController` and `TabBar`, but showed the selected tab's content directly using `DefaultTabController.of(context)` with an `AnimatedBuilder`, so each tab takes only the height it needs and the page scrolls as one.
+5. *`GridView` inside a `SingleChildScrollView`.* The grid has unbounded height, which causes an error. I set `shrinkWrap: true` and `physics: NeverScrollableScrollPhysics()` so the page's scroll view handles the scrolling.
+6. *Large images.* The cover and profile photos were large, so I resized them (profile 400x400, cover 800 wide) before adding them to `assets/images/`, and used `cacheWidth` to keep the app from crashing like in Lab 2.
+
+---
+
 ## Project Structure
 
 ```
@@ -176,79 +252,3 @@ Note: in this lab I reorganized `NewsfeedCard`, so the parameter names changed f
 2. *Chrome crashed ("Aw, Snap!").* My original images were too large (some over 10 MB). I resized and compressed them to about 5 KB for avatars and under 60 KB for posts, and used `cacheWidth` in `Image.asset`. I also ran the app on a different device.
 3. *Notifications looked repetitive.* My first version used auto-generated entries ("User 5", "User 6") that all looked the same. I replaced them with a complete list of 20 entries with real names, messages, and different avatars.
 4. *Changes did not show up.* New assets and some list changes need a full restart (Shift + F5, then F5) instead of a hot reload.
-
----
-
-## Lab Activity 3: discussion
-
-### Changes (Lab Activity 3A)
-
-- Added `profile_screen.dart` and `custom_button.dart`.
-- Renamed `newsfeed_card.dart` to `post_card.dart` (`PostCard`) and `notification_widget.dart` to `custom_info.dart` (`CustomInfo`).
-
-### Enhancements (Lab Activity 3)
-
-1. **Name and images:** The profile name is now **Mickey Joy C. Dolosa** (stored in `constants.dart` as `profileName`). `newsfeed_screen` and `notification_screen` accept an asset image, a network image, or an empty value. Empty values (or images that fail to load) show a fallback image.
-2. **Followers and following:** Customized to 1.2K followers and 350 following.
-3. **Wall posts:** The Posts tab reuses `PostCard` (the former `newsfeed_card`).
-4. **About tab:** Created with `CustomInfo` (works, education, hobbies).
-5. **Photos tab:** Created using `GridView.count` (2 columns, mix of asset and network images).
-
-### Demo Video (Lab Activity 3)
-
-[Watch the screen recording of the updated app](screenshots/lab3_demo.mp4)
-
-### Screenshots (Lab Activity 3)
-
-**Before Enhancement**
-
-| Newsfeed | Notification | Profile |
-|---|---|---|
-| ![Before Newsfeed](screenshots/lab3_before_newsfeed.png) | ![Before Notification](screenshots/lab3_before_notification.png) | ![Before Profile](screenshots/lab3_before_profile.png) |
-
-**After Enhancement**
-
-| Newsfeed | Notification |
-|---|---|
-| ![After Newsfeed](screenshots/lab3_after_newsfeed.png) | ![After Notification](screenshots/lab3_after_notification.png) |
-
-| Profile (Posts) | Profile (About) | Profile (Photos) |
-|---|---|---|
-| ![After Posts](screenshots/lab3_after_profile_posts.png) | ![After About](screenshots/lab3_after_profile_about.png) | ![After Photos](screenshots/lab3_after_profile_photos.png) |
-
-### Laboratory Discussion
-
-**Question:** Discuss how you integrate the widgets to another screen. What are the challenges that you've encountered and how you addressed it.
-
-**How I integrated the widgets into another screen**
-
-The Profile page is a new screen (`ProfileScreen`) that is built almost entirely from reusable widgets. `HomeScreen` already had a `PageView` with a Profile slot, so I replaced the placeholder `Center(child: Text('Profile'))` with `ProfileScreen()` and the bottom navigation bar opens it like the other pages. I also changed the AppBar title for that page to the profile name.
-
-Inside `ProfileScreen`, I reused the widgets from the earlier labs instead of writing new layouts:
-
-- `CustomText` for all the text (name, followers, tab labels).
-- `CustomButton` for **Follow** (elevated) and **Message** (outlined). One widget handles both styles through its `buttonType` property.
-- `PostCard` (the old `newsfeed_card`) for the wall posts in the Posts tab, so a post looks the same on the newsfeed and on the profile.
-- `CustomInfo` (the old `notification_widget`) for the About tab.
-- `GridView.count` for the Photos tab.
-
-The layout widgets are combined like this: a `Stack` with a `Positioned` avatar overlaps the cover photo, a `Column` inside a `SingleChildScrollView` holds the whole page, a `Row` holds the followers and buttons, and a `TabBar` switches between Posts, About and Photos.
-
-```dart
-PostCard(
-  userName: profileName,
-  postContent: 'Learning Flutter layout widgets today!',
-  date: 'Yesterday at 3:45 PM',
-  numOfLikes: 850,
-  avatarImage: 'assets/images/profile.jpg',
-),
-```
-
-**Challenges and how I addressed them**
-
-1. *Renaming the widgets broke the imports and class names.* After renaming the files (`newsfeed_card` to `post_card`, `notification_widget` to `custom_info`), the old class names and imports were still used by the screens. I used `git mv` to keep the history, renamed the classes (`PostCard`, `CustomInfo`) and fixed every import and parameter name (`userName`, `postContent`, `numOfLikes`, `avatarImage`).
-2. *The `CustomButton` snippet did not compile.* The snippet reassigns `widget.buttonType`, but the property is `final`. I stored the lowercase value in a local variable (`final type = widget.buttonType.toLowerCase();`) and compared that instead. I also made the `onPressed` type `VoidCallback`.
-3. *Handling asset images, network images, and empty values.* `AssetImage` crashes when the path is empty or is a URL. I created the helpers `resolveImage`, `appImage` and `appAvatar` in `constants.dart`. They check if the value is empty, starts with `http`, or is an asset path, and they show a fallback image (`default_avatar.jpg`) when the value is empty or fails to load. Both the newsfeed and notification screens use them.
-4. *A `TabBarView` inside a scroll view needs a fixed height.* The snippet used a `SizedBox` of 2000, which leaves a big blank space under short tabs like About. I kept the `DefaultTabController` and `TabBar`, but showed the selected tab's content directly using `DefaultTabController.of(context)` with an `AnimatedBuilder`, so each tab takes only the height it needs and the page scrolls as one.
-5. *`GridView` inside a `SingleChildScrollView`.* The grid has unbounded height, which causes an error. I set `shrinkWrap: true` and `physics: NeverScrollableScrollPhysics()` so the page's scroll view handles the scrolling.
-6. *Large images.* The cover and profile photos were large, so I resized them (profile 400x400, cover 800 wide) before adding them to `assets/images/`, and used `cacheWidth` to keep the app from crashing like in Lab 2.
