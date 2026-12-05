@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:dolosa_mobprog/constants.dart';
 import 'package:dolosa_mobprog/widgets/custom_text.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    this.image,
+    this.avatarImage,
   });
 
   final String name;
   final String post;
   final String description;
-  final String? image; // optional: kung walang image, icon ang lalabas
+  final String? avatarImage; // asset, network or empty (fallback image)
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +23,7 @@ class NotificationWidget extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          image != null
-              ? CircleAvatar(
-                  radius: ScreenUtil().setSp(22),
-                  backgroundImage: AssetImage(image!),
-                )
-              : const Icon(Icons.person),
+          appAvatar(avatarImage, ScreenUtil().setSp(22)),
           SizedBox(width: ScreenUtil().setSp(10)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -3,33 +3,33 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dolosa_mobprog/constants.dart';
 import 'package:dolosa_mobprog/widgets/custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
-  const NewsfeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
-    required this.name,
+    required this.userName,
     required this.date,
-    required this.text,
-    required this.likes,
-    required this.avatar,
-    this.image,
+    required this.postContent,
+    required this.numOfLikes,
+    this.avatarImage, // asset, network or empty (fallback)
+    this.image, // asset, network or empty (no image)
     this.hasPlaceholder = false,
   });
 
-  final String name;
+  final String userName;
   final String date; // Enhancement 1: may petsa ang bawat post
-  final String text;
-  final int likes; // Enhancement 1: bilang ng likes
-  final String avatar; // Enhancement 2: profile picture ng nag-post
+  final String postContent;
+  final int numOfLikes; // Enhancement 1: bilang ng likes
+  final String? avatarImage; // Enhancement 2: profile picture ng nag-post
   final String? image; // may picture o wala
   final bool hasPlaceholder; // may placeholder box o wala
 
   // Enhancement 1: ito ang nagdedesisyon kung may picture, placeholder, o wala
   Widget _buildMedia() {
-    if (image != null) {
+    if (image != null && image!.trim().isNotEmpty) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(8),
-        child: Image.asset(
-          image!,
+        child: appImage(
+          image,
           width: double.infinity,
           fit: BoxFit.cover,
           cacheWidth: 600,
@@ -63,16 +63,13 @@ class NewsfeedCard extends StatelessWidget {
             // HEADER: avatar, pangalan, petsa
             Row(
               children: [
-                CircleAvatar(
-                  radius: ScreenUtil().setSp(22),
-                  backgroundImage: AssetImage(avatar),
-                ),
+                appAvatar(avatarImage, ScreenUtil().setSp(22)),
                 SizedBox(width: ScreenUtil().setSp(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: name,
+                      text: userName,
                       fontSize: ScreenUtil().setSp(16),
                       color: Colors.black,
                       fontWeight: FontWeight.w700,
@@ -98,7 +95,7 @@ class NewsfeedCard extends StatelessWidget {
 
             // TEXT NG POST
             CustomText(
-              text: text,
+              text: postContent,
               fontSize: ScreenUtil().setSp(14),
               color: Colors.black,
             ),
@@ -116,7 +113,7 @@ class NewsfeedCard extends StatelessWidget {
                   onPressed: () {},
                   icon: const Icon(Icons.thumb_up, color: fbPrimary),
                   label: CustomText(
-                    text: '$likes',
+                    text: '$numOfLikes',
                     fontSize: ScreenUtil().setSp(14),
                     color: Colors.black,
                   ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:dolosa_mobprog/widgets/newsfeed_card.dart';
+import 'package:dolosa_mobprog/widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -27,7 +27,7 @@ class NewsfeedScreen extends StatelessWidget {
       'date': 'November 22, 2026',
       'text': 'Weekend hike done! #Adventure',
       'likes': 245,
-      'avatar': 'assets/images/ava2.jpg',
+      'avatar': 'https://api.dicebear.com/9.x/avataaars/png?seed=Tony', // network avatar
       'image': 'assets/images/post1.jpg',
     },
     {
@@ -36,14 +36,14 @@ class NewsfeedScreen extends StatelessWidget {
       'text': 'Lunch with the team! #Foodie',
       'likes': 128,
       'avatar': 'assets/images/ava3.jpg',
-      'image': 'assets/images/post2.jpg',
+      'image': 'https://picsum.photos/seed/buzzly/600/400', // network image
     },
     {
       'name': 'Wanda Maximoff',
       'date': 'November 20, 2026',
       'text': 'Quick update today, no picture this time.',
       'likes': 56,
-      'avatar': 'assets/images/ava5.jpg',
+      'avatar': '', // empty -> fallback avatar
     },
     {
       'name': 'Crisanta',
@@ -92,12 +92,12 @@ class NewsfeedScreen extends StatelessWidget {
       itemCount: posts.length,
       itemBuilder: (context, index) {
         final p = posts[index];
-        return NewsfeedCard(
-          name: p['name'] as String,
+        return PostCard(
+          userName: p['name'] as String,
           date: p['date'] as String,
-          text: p['text'] as String,
-          likes: p['likes'] as int,
-          avatar: p['avatar'] as String,
+          postContent: p['text'] as String,
+          numOfLikes: p['likes'] as int,
+          avatarImage: p['avatar'] as String?,
           image: p['image'] as String?,
           hasPlaceholder: (p['hasPlaceholder'] as bool?) ?? false,
         );

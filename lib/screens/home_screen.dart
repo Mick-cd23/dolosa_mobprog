@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dolosa_mobprog/constants.dart';
 import 'package:dolosa_mobprog/screens/newsfeed_screen.dart';
 import 'package:dolosa_mobprog/screens/notification_screen.dart';
+import 'package:dolosa_mobprog/screens/profile_screen.dart';
 import 'package:dolosa_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   // Enhancement 2: dynamic AppBar title (isa bawat page)
-  final List<String> _titles = [appName, 'Notifications', 'Profile'];
+  final List<String> _titles = [appName, 'Notifications', profileName];
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

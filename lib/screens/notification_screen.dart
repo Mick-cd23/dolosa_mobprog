@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:dolosa_mobprog/widgets/notification_widget.dart';
+import 'package:dolosa_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -10,28 +10,29 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  // 20 notifications: [name, post, description, avatar number]
+  // 20 notifications: [name, post, description, avatar]
+  // avatar can be an asset path, a network URL, or empty (fallback image)
   static const List<List<String>> _data = [
-    ['Steve Rogers', 'I can do this all day!', 'Liked your post', '4'],
-    ['Tony Stark', 'Weekend hike done!', 'Commented: Great view!', '2'],
-    ['Natasha Romanoff', 'Lunch with the team!', 'Shared your post', '3'],
-    ['Wanda Maximoff', 'Sunday vibes', 'Reacted to your post', '5'],
-    ['Bruce Banner', 'Morning city views', 'Liked your post', '1'],
-    ['Peter Parker', 'Flying over Manila!', 'Commented: Amazing shot!', '2'],
-    ['Carol Danvers', 'Meet my rainbow pup!', 'Reacted to your post', '3'],
-    ['Sam Wilson', 'Weekend hike done!', 'Shared your post', '4'],
-    ['Bucky Barnes', 'Lunch with the team!', 'Liked your post', '5'],
-    ['Clint Barton', 'Sunday vibes', 'Commented: Looks relaxing!', '1'],
-    ['Scott Lang', 'Morning city views', 'Reacted to your post', '2'],
-    ['Hope Van Dyne', 'Flying over Manila!', 'Liked your post', '3'],
-    ['Stephen Strange', 'I can do this all day!', 'Shared your post', '4'],
-    ['Pepper Potts', 'Meet my rainbow pup!', 'Commented: So cute!', '5'],
-    ['Nick Fury', 'Weekend hike done!', 'Reacted to your post', '1'],
-    ['Maria Hill', 'Lunch with the team!', 'Liked your post', '2'],
-    ['Happy Hogan', 'Sunday vibes', 'Commented: Nice one!', '3'],
-    ['James Rhodes', 'Morning city views', 'Shared your post', '4'],
-    ['Shuri', 'Flying over Manila!', 'Reacted to your post', '5'],
-    ['Sam Alexander', 'Meet my rainbow pup!', 'Liked your post', '1'],
+    ['Steve Rogers', 'I can do this all day!', 'Liked your post', 'assets/images/ava4.jpg'],
+    ['Tony Stark', 'Weekend hike done!', 'Commented: Great view!', 'assets/images/ava2.jpg'],
+    ['Natasha Romanoff', 'Lunch with the team!', 'Shared your post', ''],
+    ['Wanda Maximoff', 'Sunday vibes', 'Reacted to your post', 'assets/images/ava5.jpg'],
+    ['Bruce Banner', 'Morning city views', 'Liked your post', 'assets/images/ava1.jpg'],
+    ['Peter Parker', 'Flying over Manila!', 'Commented: Amazing shot!', 'https://api.dicebear.com/9.x/avataaars/png?seed=Peter'],
+    ['Carol Danvers', 'Meet my rainbow pup!', 'Reacted to your post', 'assets/images/ava3.jpg'],
+    ['Sam Wilson', 'Weekend hike done!', 'Shared your post', 'assets/images/ava4.jpg'],
+    ['Bucky Barnes', 'Lunch with the team!', 'Liked your post', 'assets/images/ava5.jpg'],
+    ['Clint Barton', 'Sunday vibes', 'Commented: Looks relaxing!', 'assets/images/ava1.jpg'],
+    ['Scott Lang', 'Morning city views', 'Reacted to your post', 'assets/images/ava2.jpg'],
+    ['Hope Van Dyne', 'Flying over Manila!', 'Liked your post', 'assets/images/ava3.jpg'],
+    ['Stephen Strange', 'I can do this all day!', 'Shared your post', 'assets/images/ava4.jpg'],
+    ['Pepper Potts', 'Meet my rainbow pup!', 'Commented: So cute!', 'assets/images/ava5.jpg'],
+    ['Nick Fury', 'Weekend hike done!', 'Reacted to your post', 'assets/images/ava1.jpg'],
+    ['Maria Hill', 'Lunch with the team!', 'Liked your post', 'assets/images/ava2.jpg'],
+    ['Happy Hogan', 'Sunday vibes', 'Commented: Nice one!', 'assets/images/ava3.jpg'],
+    ['James Rhodes', 'Morning city views', 'Shared your post', 'assets/images/ava4.jpg'],
+    ['Shuri', 'Flying over Manila!', 'Reacted to your post', 'assets/images/ava5.jpg'],
+    ['Sam Alexander', 'Meet my rainbow pup!', 'Liked your post', 'assets/images/ava1.jpg'],
   ];
 
   @override
@@ -44,11 +45,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(),
         itemBuilder: (context, index) {
           final n = _data[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: n[0],
             post: n[1],
             description: n[2],
-            image: 'assets/images/ava${n[3]}.jpg',
+            avatarImage: n[3],
           );
         },
       ),
